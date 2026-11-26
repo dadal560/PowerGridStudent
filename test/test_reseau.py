@@ -9,7 +9,7 @@ class TestReseau(unittest.TestCase):
 
     def test_definition_entree(self):
         r = Reseau()
-        
+
         r.noeuds[0] = (0, 0)
         r.noeuds[1] = (1, 0)
 
@@ -18,8 +18,13 @@ class TestReseau(unittest.TestCase):
         self.assertEqual(r.noeud_entree, 1)
 
     def test_ajout_noeud(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+
+        r.ajouter_noeud(0, (0, 0))
+        r.ajouter_noeud(1, (1, 0))
+
+        self.assertEqual(r.noeuds[1], (1, 0))
+        self.assertEqual(r.noeuds[0], (0, 0))
 
     def test_ajout_arc(self):
         # TODO
