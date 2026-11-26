@@ -15,9 +15,18 @@ class TestReseau(unittest.TestCase):
         # TODO
         self.fail()
 
+   
     def test_ajout_arc(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+
+        r.noeuds[0] = (0, 0)
+        r.noeuds[1] = (1, 0)
+
+        r.ajouter_arc(0, 1)
+
+        self.assertEqual(len(r.arcs), 1)
+        self.assertIn((0, 1), r.arcs)
+    
 
     def test_validation_correcte(self):
         r = Reseau()
