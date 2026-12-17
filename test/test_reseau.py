@@ -8,8 +8,20 @@ from Terrain import Terrain, Case
 class TestReseau(unittest.TestCase):
 
     def test_definition_entree(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+        r.noeuds[0] = (0, 0)
+        r.noeuds[1] = (1, 0)
+
+        # Valeur par défaut
+        self.assertEqual(r.noeud_entree, -1)
+
+        # Noeud existant : l'entrée est définie
+        r.definir_entree(1)
+        self.assertEqual(r.noeud_entree, 1)
+
+        # Noeud inexistant : retour à -1
+        r.definir_entree(5)
+        self.assertEqual(r.noeud_entree, -1)
 
     def test_ajout_noeud(self):
         # TODO
