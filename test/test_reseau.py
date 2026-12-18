@@ -26,9 +26,27 @@ class TestReseau(unittest.TestCase):
         self.assertEqual(r.noeuds[1], (1, 0))
         self.assertEqual(r.noeuds[0], (0, 0))
 
+        # Clé négative : refusée
+        r.ajouter_noeud(-1, (2, 2))
+        self.assertNotIn(-1, r.noeuds)
+
+        # Clé déjà existante : le noeud existant ne doit pas être écrasé
+        r.ajouter_noeud(0, (5, 5))
+        self.assertEqual(r.noeuds[0], (0, 0))
+        self.assertEqual(len(r.noeuds), 2)
+
+   
     def test_ajout_arc(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+
+        r.noeuds[0] = (0, 0)
+        r.noeuds[1] = (1, 0)
+
+        r.ajouter_arc(0, 1)
+
+        self.assertEqual(len(r.arcs), 1)
+        self.assertIn((0, 1), r.arcs)
+    
 
     def test_validation_correcte(self):
         r = Reseau()
